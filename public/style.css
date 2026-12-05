@@ -1,0 +1,115 @@
+:root {
+  --bg: #eef2f4;
+  --surface: #ffffff;
+  --ink: #14232b;
+  --muted: #55666f;
+  --accent: #2b50e6;
+  --accent-ink: #ffffff;
+  --highlight: #ffb84d;
+  --line: #cfd9de;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a20;
+    --surface: #17262e;
+    --ink: #e8eff2;
+    --muted: #9fb0b8;
+    --accent: #7f9bff;
+    --accent-ink: #0f1a20;
+    --line: #2a3d47;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+
+h1, h2, h3, .logo { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 5vw, 64px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+.site-header nav { display: flex; gap: 22px; }
+.site-header nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.site-header nav a:hover { color: var(--accent); }
+
+main, .site-footer { max-width: 960px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 32px); }
+
+.hero { padding: clamp(56px, 12vw, 128px) 0 clamp(40px, 8vw, 80px); }
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 800;
+  max-width: 14ch;
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
+
+.btn {
+  display: inline-block; cursor: pointer; border: 0;
+  padding: 12px 22px; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-ink);
+  font: 500 1rem "IBM Plex Sans", sans-serif; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.section { padding: 48px 0; border-top: 1px solid var(--line); }
+.section h2 { font-size: 2rem; font-weight: 800; margin: 0 0 24px; }
+.muted { color: var(--muted); }
+
+.about-grid { display: grid; gap: 32px; grid-template-columns: 1.4fr 1fr; align-items: start; }
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .95rem; }
+
+.project-list { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.project {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 22px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.project h3 { margin: 0; font-size: 1.3rem; }
+.project p { margin: 0; color: var(--muted); flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.tags li { font-size: .85rem; padding: 2px 10px; border-radius: 6px; background: var(--highlight); color: #14232b; }
+.links { display: flex; gap: 16px; font-weight: 500; }
+
+form { display: grid; gap: 16px; max-width: 520px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+input, textarea {
+  font: inherit; color: var(--ink);
+  padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--surface);
+}
+.hp { position: absolute; left: -9999px; }
+#form-status { margin: 0; min-height: 1.5em; }
+#form-status.ok { color: #1b8a4b; }
+#form-status.error { color: #c0392b; }
+
+.site-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding-top: 24px; padding-bottom: 40px;
+  border-top: 1px solid var(--line); color: var(--muted);
+}
+.site-footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .site-header nav { gap: 14px; }
+}

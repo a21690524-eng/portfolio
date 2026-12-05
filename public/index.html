@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nirmala | Web Developer</title>
+  <meta name="description" content="Portfolio of Nirmala, a full-stack web developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Nirmala</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>I build web apps from the database to the button.</h1>
+      <p class="lede">Full-stack developer working with JavaScript, Node.js and MongoDB. Below are a few things I have built and shipped.</p>
+      <a class="btn" href="#projects">See my projects</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="about-grid">
+        <p>Write two or three sentences about who you are, what you are studying or working on, and what kind of work you want to do next.</p>
+        <ul class="skills" aria-label="Skills">
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>Node.js &amp; Express</li>
+          <li>MongoDB</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div id="project-list" class="project-list" aria-live="polite">
+        <p class="muted">Loading projects…</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p class="muted">Send me a message and I will reply by email.</p>
+      <form id="contact-form" novalidate>
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required maxlength="80">
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required maxlength="120">
+        </label>
+        <label>Message
+          <textarea name="message" rows="5" required maxlength="2000"></textarea>
+        </label>
+        <!-- Honeypot field: hidden from people, filled by bots -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Nirmala</p>
+    <p><a href="https://github.com/your-username">GitHub</a> · <a href="https://linkedin.com/in/your-username">LinkedIn</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
